@@ -958,6 +958,7 @@ function Contact({
   });
   const mailto = "mailto:" + P.email.value + "?subject=" + encodeURIComponent(form.subject || "Message from your portfolio") + "&body=" + encodeURIComponent("Name: " + form.name + "\nEmail: " + form.email + "\n\n" + form.message);
   const [sending, setSending] = React.useState(false);
+  const [directOk, setDirectOk] = React.useState(false);
   const submit = async e => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
@@ -973,9 +974,11 @@ function Contact({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === "false" || data.success === false) throw new Error(data.message || "send failed");
+      setDirectOk(true);
       setSent(true);
       toast("Message sent to Hilaly.");
     } catch (err) {
+      setDirectOk(false);
       setSent(true);
       toast("Direct send didn't work — use Open Email App below.");
     } finally {
@@ -1052,9 +1055,9 @@ function Contact({
     className: "h-7 w-7"
   })), /*#__PURE__*/React.createElement("h3", {
     className: "mb-0 mt-5 font-display text-[24px] font-semibold"
-  }, "Message sent, ", form.name.split(" ")[0], "!"), /*#__PURE__*/React.createElement("p", {
+  }, directOk ? "Message sent, " : "Almost sent, ", form.name.split(" ")[0], "!"), /*#__PURE__*/React.createElement("p", {
     className: "mb-0 mt-2.5 leading-[1.7] text-soft"
-  }, "Thanks for writing — your message was sent to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ". Hilaly reads everything and replies himself."), /*#__PURE__*/React.createElement("pre", {
+  }, directOk ? /*#__PURE__*/React.createElement(React.Fragment, null, "Thanks for writing — your message was sent to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ". Hilaly reads everything and replies himself.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Direct send is not active yet — tap Open Email App and press send, or copy the message to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ".")), /*#__PURE__*/React.createElement("pre", {
     className: "mb-0 mt-5 whitespace-pre-wrap rounded-2xl bg-card2 p-5 font-sans text-[14.5px] leading-relaxed text-soft"
   }, form.subject ? form.subject + "\n\n" : "", form.message), /*#__PURE__*/React.createElement("div", {
     className: "mt-6 flex flex-wrap gap-3"
