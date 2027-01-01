@@ -956,6 +956,7 @@ function Contact({
     ...form,
     [k]: e.target.value
   });
+  const mailto = "mailto:" + P.email.value + "?subject=" + encodeURIComponent(form.subject || "Message from your portfolio") + "&body=" + encodeURIComponent("Name: " + form.name + "\nEmail: " + form.email + "\n\n" + form.message);
   const submit = e => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) {
@@ -963,6 +964,7 @@ function Contact({
       return;
     }
     setSent(true);
+    window.location.href = mailto;
   };
   const copy = async () => {
     const text = "Name: " + form.name + "\nEmail: " + form.email + "\nSubject: " + (form.subject || "—") + "\n\n" + form.message;
@@ -1034,17 +1036,18 @@ function Contact({
     className: "h-7 w-7"
   })), /*#__PURE__*/React.createElement("h3", {
     className: "mb-0 mt-5 font-display text-[24px] font-semibold"
-  }, "Message ready, ", form.name.split(" ")[0], "!"), /*#__PURE__*/React.createElement("p", {
+  }, "Almost sent, ", form.name.split(" ")[0], "!"), /*#__PURE__*/React.createElement("p", {
     className: "mb-0 mt-2.5 leading-[1.7] text-soft"
-  }, "Copy it and send it to Hilaly's email", P.email.todo ? /*#__PURE__*/React.createElement(React.Fragment, null, " (", /*#__PURE__*/React.createElement("span", {
-    className: "todo"
-  }, "add your real email in the page data"), ")") : /*#__PURE__*/React.createElement(React.Fragment, null, " at ", /*#__PURE__*/React.createElement("strong", null, P.email.value)), "."), /*#__PURE__*/React.createElement("pre", {
+  }, "Your email app should open with this message addressed to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), " — just press send there. If it did not open, use the button below."), /*#__PURE__*/React.createElement("pre", {
     className: "mb-0 mt-5 whitespace-pre-wrap rounded-2xl bg-card2 p-5 font-sans text-[14.5px] leading-relaxed text-soft"
   }, form.subject ? form.subject + "\n\n" : "", form.message), /*#__PURE__*/React.createElement("div", {
     className: "mt-6 flex flex-wrap gap-3"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("a", {
+    href: mailto,
+    className: "rounded-full bg-amber px-6 py-3 font-display text-[14.5px] font-semibold text-black no-underline shadow-glow"
+  }, "Open Email App"), /*#__PURE__*/React.createElement("button", {
     onClick: copy,
-    className: "rounded-full bg-amber px-6 py-3 font-display text-[14.5px] font-semibold text-black shadow-glow"
+    className: "rounded-full border border-line bg-card2 px-6 py-3 font-display text-[14.5px] font-semibold text-white"
   }, "Copy Message"), /*#__PURE__*/React.createElement("button", {
     onClick: () => setSent(false),
     className: "rounded-full border border-line bg-card2 px-6 py-3 font-display text-[14.5px] font-semibold text-white"
