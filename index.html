@@ -148,18 +148,16 @@ const P = {
     org: "Self-directed study",
     body: "Mastering the fundamentals under the frameworks — how the web, databases and deployment actually work — on the path to DevOps engineering."
   }, {
-    period: "Add dates",
-    title: "Your role / company",
-    org: "Add company name",
-    todo: true,
-    body: "Add your work experience here — role, company, dates and what you built."
+    period: "2026",
+    title: "Microservices & Backend Projects",
+    org: "University of Kelaniya coursework",
+    body: "Designed a microservices hotel management system (guest, room, booking, payment, notification services) and built Spring Boot systems with JWT security, Spring Data JPA and MySQL — bank transfers, hospital management and ticket reservation."
   }],
   education: [{
-    period: "Add dates",
-    title: "Your degree / diploma",
-    org: "Add institution",
-    todo: true,
-    body: "Add your education here — qualification, institution and years."
+    period: "2024 — 2028",
+    title: "BSc (Hons) in Computer Science",
+    org: "University of Kelaniya",
+    body: "Third-year undergraduate in the Department of Statistics and Computer Science, building full-stack systems through coursework and personal projects."
   }, {
     period: "Ongoing",
     title: "Full-Stack & DevOps Study Plan",
@@ -168,19 +166,19 @@ const P = {
   }],
   /* Percentages are editable starting points — change them to your real level. */
   skills: [{
-    name: "React",
-    pct: 85
-  }, {
-    name: "JavaScript",
+    name: "Java",
     pct: 80
   }, {
-    name: "Tailwind CSS",
-    pct: 85
-  }, {
     name: "Spring Boot",
+    pct: 80
+  }, {
+    name: "React",
     pct: 75
   }, {
-    name: "Java",
+    name: "TypeScript",
+    pct: 70
+  }, {
+    name: "JavaScript",
     pct: 75
   }, {
     name: "REST APIs",
@@ -189,10 +187,10 @@ const P = {
     name: "MongoDB",
     pct: 70
   }, {
-    name: "Git & GitHub",
+    name: "MySQL",
     pct: 75
   }],
-  tools: ["React", "Spring Boot", "MongoDB", "Java", "JavaScript", "Tailwind CSS", "Git", "GitHub", "Postman", "REST APIs"],
+  tools: ["React", "Spring Boot", "MongoDB", "MySQL", "Java", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "C# / .NET", "JWT", "Git", "GitHub", "Postman"],
   projects: [{
     cat: "Web App",
     img: IMG5,
@@ -203,32 +201,29 @@ const P = {
     href: "https://warrantrack.live/",
     live: true
   }, {
-    cat: "Coming Soon",
+    cat: "Microservices",
     img: IMG3,
-    title: "Your Next Project",
-    todo: true,
-    sub: "Add screenshot + description",
-    body: "Drop your next project's screenshot, what it does, and a live link here.",
-    tags: ["Add stack"],
-    href: "#"
+    title: "Hotel & Tourism Management System",
+    sub: "Enterprise microservices architecture",
+    body: "Hotel operations split into guest, room, booking, payment and notification services — dynamic pricing, availability tracking, refunds and group reservations.",
+    tags: ["Java", "Microservices", "REST APIs"],
+    href: "https://github.com/hilaly877/Hotel-and-tourism-management-system---Enterprise-Software-Design-and-Architecture"
   }, {
-    cat: "Coming Soon",
+    cat: "Web App",
     img: IMG2,
-    title: "Another Project",
-    todo: true,
-    sub: "Add screenshot + description",
-    body: "A second slot ready for your next build — API project, dashboard, anything real.",
-    tags: ["Add stack"],
-    href: "#"
+    title: "Bank Transfer App",
+    sub: "Transaction-safe money movement",
+    body: "Server-rendered banking app with customer balances, search and transfers — built around transaction safety, validation and separate auditing of failed transfers.",
+    tags: ["Spring Boot", "Thymeleaf", "MySQL"],
+    href: "https://github.com/hilaly877/bank-transfer-app"
   }, {
-    cat: "Coming Soon",
+    cat: "REST API",
     img: IMG4,
-    title: "Side Project",
-    todo: true,
-    sub: "Add screenshot + description",
-    body: "Even a small finished project beats an empty slot. Add it when it's ready.",
-    tags: ["Add stack"],
-    href: "#"
+    title: "Ticket Reservation API",
+    sub: "JWT-secured event booking",
+    body: "Event ticket booking API with JWT role-based access control and atomic seat reservation routines that prevent overselling, plus centralised exception handling.",
+    tags: ["Spring Boot", "MongoDB", "JWT"],
+    href: "https://github.com/hilaly877/ticket-reservation"
   }]
 };
 const NAV = [["about", "About"], ["services", "What I Do"], ["resume", "Resume"], ["skills", "Skills"], ["portfolio", "Portfolio"], ["contact", "Contact"]];
