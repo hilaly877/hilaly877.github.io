@@ -224,6 +224,14 @@ const P = {
     body: "Event ticket booking API with JWT role-based access control and atomic seat reservation routines that prevent overselling, plus centralised exception handling.",
     tags: ["Spring Boot", "MongoDB", "JWT"],
     href: "https://github.com/hilaly877/ticket-reservation"
+  }, {
+    cat: "Desktop App",
+    img: IMG1,
+    title: "HR & Payroll Management System",
+    sub: "Completed desktop HR system",
+    body: "Windows desktop system for employees and departments — role-based login, attendance tracking, leave workflows, payroll processing and reporting.",
+    tags: ["C#", ".NET", "MySQL"],
+    href: "https://github.com/hilaly877/dotnet-hr-payroll-system"
   }]
 };
 const NAV = [["about", "About"], ["services", "What I Do"], ["resume", "Resume"], ["skills", "Skills"], ["portfolio", "Portfolio"], ["contact", "Contact"]];
@@ -807,7 +815,7 @@ function Skills() {
   })));
 }
 function Portfolio() {
-  const cats = ["All", "Web App", "Microservices", "REST API"];
+  const cats = ["All", "Web App", "Microservices", "REST API", "Desktop App"];
   const [cat, setCat] = React.useState("All");
   const shown = P.projects.filter(p => cat === "All" || p.cat === cat);
   return /*#__PURE__*/React.createElement(Card, {
@@ -815,7 +823,7 @@ function Portfolio() {
   }, /*#__PURE__*/React.createElement(SectionHead, {
     kicker: "My Work",
     title: "Portfolio",
-    sub: "One live product, built end to end \u2014 and room ready for the next ones."
+    sub: "Completed projects \u2014 one live product and the systems behind it."
   }), /*#__PURE__*/React.createElement("div", {
     className: "reveal mb-7 flex flex-wrap gap-2.5",
     role: "tablist",
