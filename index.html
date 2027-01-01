@@ -967,13 +967,13 @@ function Contact({
     }
     setSending(true);
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + P.email.value, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, _subject: form.subject || "Message from your portfolio", message: form.message, _template: "table" })
+        body: JSON.stringify({ access_key: "7f6801f4-8667-441a-84ea-9e2621fe5434", name: form.name, email: form.email, subject: form.subject || "Message from your portfolio", message: form.message, from_name: "Ahmath Hilaly Portfolio" })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === "false" || data.success === false) throw new Error(data.message || "send failed");
+      if (!res.ok || data.success !== true) throw new Error(data.message || "send failed");
       setDirectOk(true);
       setSent(true);
       toast("Message sent to Hilaly.");
@@ -1057,7 +1057,7 @@ function Contact({
     className: "mb-0 mt-5 font-display text-[24px] font-semibold"
   }, directOk ? "Message sent, " : "Almost sent, ", form.name.split(" ")[0], "!"), /*#__PURE__*/React.createElement("p", {
     className: "mb-0 mt-2.5 leading-[1.7] text-soft"
-  }, directOk ? /*#__PURE__*/React.createElement(React.Fragment, null, "Thanks for writing — your message was sent to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ". Hilaly reads everything and replies himself.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Direct send is not active yet — tap Open Email App and press send, or copy the message to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ".")), /*#__PURE__*/React.createElement("pre", {
+  }, directOk ? /*#__PURE__*/React.createElement(React.Fragment, null, "Thanks for writing — your message was sent to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ". Hilaly reads everything and replies himself.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Direct send failed — tap Open Email App and press send, or copy the message to ", /*#__PURE__*/React.createElement("strong", null, P.email.value), ".")), /*#__PURE__*/React.createElement("pre", {
     className: "mb-0 mt-5 whitespace-pre-wrap rounded-2xl bg-card2 p-5 font-sans text-[14.5px] leading-relaxed text-soft"
   }, form.subject ? form.subject + "\n\n" : "", form.message), /*#__PURE__*/React.createElement("div", {
     className: "mt-6 flex flex-wrap gap-3"
