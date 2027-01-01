@@ -532,18 +532,13 @@ function ProfileCard({
   }, st.value), /*#__PURE__*/React.createElement("span", {
     className: "mt-1.5 block text-[10px] font-extrabold uppercase tracking-[0.04em] text-muted"
   }, st.label)))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-5 overflow-hidden rounded-2xl border border-line bg-[#14110c] px-5 py-4 text-left font-mono text-[12.5px] leading-relaxed"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-emerald-400"
-  }, "hilaly@dev"), /*#__PURE__*/React.createElement("span", {
-    className: "text-muted"
-  }, ":~$ "), /*#__PURE__*/React.createElement("span", {
-    className: "text-white"
-  }, "whoami"), /*#__PURE__*/React.createElement("span", {
-    className: "block text-amber"
-  }, "full-stack developer \u2192 devops in progress"), /*#__PURE__*/React.createElement("span", {
-    className: "block text-soft"
-  }, "react \u00B7 spring boot \u00B7 mongodb \u00B7 aws"))));
+    className: "mt-5 flex flex-wrap justify-center gap-2"
+  }, ["React", "Spring Boot", "MongoDB", "AWS", "CI/CD"].map(t => /*#__PURE__*/React.createElement("span", {
+    key: t,
+    className: "rounded-full border border-line bg-card2 px-3.5 py-1.5 text-[12px] font-extrabold text-soft"
+  }, t))), /*#__PURE__*/React.createElement("p", {
+    className: "mb-0 mt-4 text-[13px] font-bold text-muted"
+  }, "Open to internships & junior developer roles")));
 }
 function Typing() {
   const [txt, setTxt] = React.useState("");
@@ -1174,7 +1169,11 @@ function Contact({
   }, /*#__PURE__*/React.createElement(Icon, {
     n: "send",
     className: "h-[18px] w-[18px]"
-  }), sending ? "Sending..." : "Send Message")))));
+  }), sending ? "Sending..." : "Send Message"), /*#__PURE__*/React.createElement("p", {
+    className: "mb-0 mt-2 text-center font-display text-[15px] font-semibold italic leading-relaxed text-muted sm:col-span-2 sm:text-left"
+  }, "\u201CFirst, solve the problem. Then, write the code.\u201D ", /*#__PURE__*/React.createElement("span", {
+    className: "not-italic text-amber"
+  }, "\u2014 John Johnson"))))));
 }
 function App() {
   useReveal();
