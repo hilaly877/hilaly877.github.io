@@ -513,37 +513,29 @@ function ProfileCard({
     "aria-label": s.label + (s.todo ? " (add your link)" : ""),
     title: s.label + (s.todo ? " — add your link" : ""),
     className: "flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card2 text-soft no-underline transition hover:border-amber hover:bg-amber hover:text-black"
-  }, s.icon))), /*#__PURE__*/React.createElement("dl", {
-    className: "mb-0 mt-6 rounded-2xl bg-card2 px-5 py-2 text-left"
+  }, s.icon))), /*#__PURE__*/React.createElement("div", {
+    className: "mt-6 grid grid-cols-3 gap-2.5 text-center"
   }, [{
-    icon: "pin",
-    label: "Location",
-    item: P.location
+    value: "6",
+    label: "Projects"
   }, {
-    icon: "mail",
-    label: "Email",
-    item: P.email
+    value: "10+",
+    label: "Certifications"
   }, {
-    icon: "phone",
-    label: "Phone",
-    item: P.phone
-  }].map(r => /*#__PURE__*/React.createElement("div", {
-    key: r.label,
-    className: "flex items-center gap-3.5 border-b border-line/70 py-3.5 last:border-0"
+    value: "1",
+    label: "Live Product"
+  }].map(st => /*#__PURE__*/React.createElement("div", {
+    key: st.label,
+    className: "rounded-2xl bg-card2 px-2 py-4"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber/15 text-amber"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    n: r.icon,
-    className: "h-[18px] w-[18px]"
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "min-w-0"
+    className: "block font-display text-[22px] font-bold leading-none text-amber"
+  }, st.value), /*#__PURE__*/React.createElement("span", {
+    className: "mt-1.5 block text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted"
+  }, st.label)))), /*#__PURE__*/React.createElement("p", {
+    className: "mb-0 mt-5 rounded-2xl border border-line bg-card2 px-5 py-4 text-[13.5px] font-bold leading-relaxed text-soft"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "block text-[11px] font-bold uppercase tracking-[0.12em] text-muted"
-  }, r.label), /*#__PURE__*/React.createElement("span", {
-    className: "block truncate text-[14.5px] font-bold"
-  }, /*#__PURE__*/React.createElement(Todo, {
-    item: r.item
-  }))))))));
+    className: "text-amber"
+  }, "Currently: "), "Full-Stack \u2192 DevOps \u00B7 React \u00B7 Spring Boot \u00B7 AWS")));
 }
 function Typing() {
   const [txt, setTxt] = React.useState("");
