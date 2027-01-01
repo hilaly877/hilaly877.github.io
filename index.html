@@ -765,7 +765,7 @@ function Skills() {
   }, /*#__PURE__*/React.createElement(SectionHead, {
     kicker: "My Skills",
     title: "Technical Skills",
-    sub: "React, Spring Boot and MongoDB are the core. The rest supports them. Percentages are editable \u2014 set them to your real level in the page data."
+    sub: "Java and Spring Boot on the backend, React and TypeScript on the frontend — the stack behind the projects below."
   }), /*#__PURE__*/React.createElement("div", {
     ref: ref,
     className: "reveal grid gap-x-10 gap-y-7 sm:grid-cols-2"
@@ -807,7 +807,7 @@ function Skills() {
   })));
 }
 function Portfolio() {
-  const cats = ["All", "Web App", "Coming Soon"];
+  const cats = ["All", "Web App", "Microservices", "REST API"];
   const [cat, setCat] = React.useState("All");
   const shown = P.projects.filter(p => cat === "All" || p.cat === cat);
   return /*#__PURE__*/React.createElement(Card, {
@@ -835,7 +835,7 @@ function Portfolio() {
     className: "relative h-52 overflow-hidden"
   }, /*#__PURE__*/React.createElement("img", {
     src: p.img,
-    alt: p.live ? p.title + " website screenshot" : p.title + " placeholder image",
+    alt: p.title + " project image",
     className: "h-full w-full object-cover object-top"
   }), /*#__PURE__*/React.createElement("div", {
     className: "overlay absolute inset-0 flex items-center justify-center bg-black/65"
@@ -849,7 +849,7 @@ function Portfolio() {
     className: "h-[17px] w-[17px]"
   }), "View Live Site") : /*#__PURE__*/React.createElement("span", {
     className: "rounded-full border border-amber px-6 py-3 font-display text-[14.5px] font-semibold text-amber"
-  }, "Coming Soon")), /*#__PURE__*/React.createElement("span", {
+  }, "GitHub")), /*#__PURE__*/React.createElement("span", {
     className: "absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[12px] font-extrabold uppercase tracking-wide text-white backdrop-blur"
   }, p.cat), p.live && /*#__PURE__*/React.createElement("span", {
     className: "absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-[12px] font-extrabold uppercase tracking-wide text-black"
