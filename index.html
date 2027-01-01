@@ -471,14 +471,28 @@ function ProfileCard({
   return /*#__PURE__*/React.createElement("aside", {
     className: "overflow-hidden rounded-[26px] border border-line bg-card shadow-card lg:sticky lg:top-6"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "relative"
+    className: "group relative overflow-hidden"
   }, /*#__PURE__*/React.createElement("img", {
-    src: P.photo,
-    alt: "Portrait of " + P.name,
-    className: "h-[380px] w-full object-cover object-[50%_18%] sm:h-[440px] lg:h-[400px]"
+    src: IMG2,
+    alt: P.name + " working at his developer desk",
+    className: "h-[380px] w-full object-cover object-[32%_center] transition duration-700 group-hover:scale-105 sm:h-[440px] lg:h-[400px]"
   }), /*#__PURE__*/React.createElement("div", {
-    className: "absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-card to-transparent"
-  }), /*#__PURE__*/React.createElement("span", {
+    className: "absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-x-5 bottom-5 grid translate-y-0 grid-cols-2 gap-3 opacity-100 transition duration-500 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => { const a = document.createElement("a"); a.href = P.cv.href; a.download = "Hilaly-CV.pdf"; document.body.appendChild(a); a.click(); a.remove(); toast("Downloading CV\u2026"); },
+    className: "flex items-center justify-center gap-2 rounded-full bg-amber px-4 py-3.5 font-display text-[14.5px] font-semibold text-black shadow-glow transition hover:bg-amber2"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: "download",
+    className: "h-[18px] w-[18px]"
+  }), "Download CV"), /*#__PURE__*/React.createElement("a", {
+    href: "#contact",
+    className: "flex items-center justify-center gap-2 rounded-full border border-white/40 bg-black/55 px-4 py-3.5 font-display text-[14.5px] font-semibold text-white no-underline backdrop-blur transition hover:border-amber hover:text-amber"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    n: "send",
+    className: "h-[17px] w-[17px]"
+  }), "Contact Me")), /*#__PURE__*/React.createElement("span", {
     className: "absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/55 px-3.5 py-1.5 text-[12.5px] font-bold text-white backdrop-blur"
   }, /*#__PURE__*/React.createElement("span", {
     className: "h-2 w-2 rounded-full bg-emerald-400"
@@ -529,21 +543,7 @@ function ProfileCard({
     className: "block truncate text-[14.5px] font-bold"
   }, /*#__PURE__*/React.createElement(Todo, {
     item: r.item
-  })))))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 grid grid-cols-2 gap-3"
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: () => { const a = document.createElement("a"); a.href = P.cv.href; a.download = "Hilaly-CV.pdf"; document.body.appendChild(a); a.click(); a.remove(); toast("Downloading CV…"); },
-    className: "flex items-center justify-center gap-2 rounded-full bg-amber px-4 py-3.5 font-display text-[14.5px] font-semibold text-black shadow-glow transition hover:bg-amber2"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    n: "download",
-    className: "h-[18px] w-[18px]"
-  }), "Download CV"), /*#__PURE__*/React.createElement("a", {
-    href: "#contact",
-    className: "flex items-center justify-center gap-2 rounded-full border border-line bg-card2 px-4 py-3.5 font-display text-[14.5px] font-semibold text-white no-underline transition hover:border-amber hover:text-amber"
-  }, /*#__PURE__*/React.createElement(Icon, {
-    n: "send",
-    className: "h-[17px] w-[17px]"
-  }), "Contact Me"))));
+  }))))))));
 }
 function Typing() {
   const [txt, setTxt] = React.useState("");
