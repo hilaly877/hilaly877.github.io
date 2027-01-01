@@ -879,7 +879,25 @@ function Achievements() {
     when: "2025 \u2013 2026",
     text: "Business Analysis, Machine Learning, Generative AI & Prompt Engineering, Git, AI Fundamentals and Python."
   }];
-  const certs = ["Business Analysis & Process Management \u00B7 Coursera", "CS207 Fundamentals of Machine Learning \u00B7 Saylor", "Generative AI & Prompt Engineering \u00B7 HCL GUVI", "Git \u00B7 HCL GUVI", "AI Fundamentals \u00B7 LEARN", "Python for Beginners \u00B7 University of Moratuwa"];
+  const certs = [{
+    label: "Business Analysis & Process Management \u00B7 Coursera",
+    href: "https://www.coursera.org/verify/YS8ZZ2RCKZ91"
+  }, {
+    label: "CS207 Fundamentals of Machine Learning \u00B7 Saylor",
+    href: "https://learn.saylor.org/admin/tool/certificate/index.php?code=4405515333AH"
+  }, {
+    label: "Generative AI & Prompt Engineering \u00B7 HCL GUVI",
+    href: "https://www.guvi.in/certificate?id=0m68F778244211UK92"
+  }, {
+    label: "Git \u00B7 HCL GUVI",
+    href: "https://www.guvi.in/certificate?id=n0D884W7S41pF57J55"
+  }, {
+    label: "AI Fundamentals \u00B7 LEARN",
+    href: "https://www.linkedin.com/in/ahmath-hilaly-5944982b7"
+  }, {
+    label: "Python for Beginners \u00B7 University of Moratuwa",
+    href: "https://open.uom.lk/verify"
+  }];
   return /*#__PURE__*/React.createElement(Card, {
     id: "achievements"
   }, /*#__PURE__*/React.createElement(SectionHead, {
@@ -906,10 +924,14 @@ function Achievements() {
     className: "mb-0 mt-2.5 text-[14.5px] leading-[1.7] text-soft"
   }, a.text)))), /*#__PURE__*/React.createElement("div", {
     className: "reveal mt-6 flex flex-wrap gap-2.5"
-  }, certs.map(c => /*#__PURE__*/React.createElement("span", {
-    key: c,
-    className: "rounded-full border border-line bg-card2 px-4 py-2 text-[13px] font-bold text-soft"
-  }, c))));
+  }, certs.map(c => /*#__PURE__*/React.createElement("a", {
+    key: c.label,
+    href: c.href,
+    target: "_blank",
+    rel: "noreferrer",
+    title: "View certificate",
+    className: "rounded-full border border-line bg-card2 px-4 py-2 text-[13px] font-bold text-soft no-underline transition hover:border-amber hover:text-amber"
+  }, c.label, " \u2197"))));
 }
 function Portfolio() {
   const cats = ["All", "Web App", "Microservices", "REST API", "Desktop App"];
